@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Makeover Place | Premium Beauty Studio</title>
+<meta name="description" content="The Makeover Place – Premium beauty, bridal makeup and makeover studio in Etah, Uttar Pradesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#100d19;
+ --card:#21182b;
+ --accent:#e6a6c7;
+ --accent2:#c58af0;
+ --text:#fff7fb;
+ --muted:#c9b9c7;
+ --glow:rgba(230,166,199,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+ transition:background 1s,color 1s;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 10% 20%,var(--glow),transparent 35%);
+ z-index:-1;
+}
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:99;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 7%;background:rgba(15,10,22,.76);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(255,255,255,.08);
+}
+.logo{font-family:'Playfair Display';font-size:23px;font-weight:bold;color:var(--accent)}
+.logo span{display:block;font-family:Poppins;font-size:9px;letter-spacing:4px;text-align:center}
+nav ul{display:flex;gap:25px;list-style:none}
+nav a{color:var(--text);text-decoration:none;font-size:12px}
+nav a:hover{color:var(--accent)}
+.menu{display:none;font-size:25px;cursor:pointer}
+.hero{
+ min-height:100vh;padding:130px 8% 70px;
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;
+}
+.tag{color:var(--accent);letter-spacing:5px;font-size:11px;font-weight:600}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,6vw,85px);
+ line-height:1.12;margin:20px 0;
+ color:var(--text);
+ text-shadow:3px 4px 0 var(--accent2),7px 9px 20px rgba(0,0,0,.4);
+}
+.hero p{color:var(--muted);line-height:1.9;font-size:14px;max-width:480px}
+.btn{
+ display:inline-block;margin-top:27px;padding:14px 27px;
+ border-radius:40px;background:linear-gradient(120deg,var(--accent),var(--accent2));
+ color:#211321;text-decoration:none;font-weight:700;font-size:12px;
+ box-shadow:0 10px 30px var(--glow);transition:.3s;
+}
+.btn:hover{transform:translateY(-5px) scale(1.04)}
+.visual{height:510px;position:relative;perspective:1000px}
+.photo{
+ position:absolute;overflow:hidden;border-radius:25px;
+ box-shadow:0 30px 65px rgba(0,0,0,.5);
+ border:2px solid rgba(255,255,255,.25);
+ animation:float 5s ease-in-out infinite;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.p1{width:55%;height:75%;top:8%;left:23%;z-index:2;transform:rotateY(-10deg)}
+.p2{width:38%;height:43%;bottom:1%;left:0;animation-delay:1s;transform:rotateY(12deg)}
+.p3{width:34%;height:40%;top:0;right:0;animation-delay:2s;transform:rotateY(-12deg)}
+@keyframes float{
+ 0%,100%{translate:0 0;rotate:0deg}
+ 50%{translate:0 -20px;rotate:2deg}
+}
+.orb{
+ position:absolute;width:300px;height:300px;border-radius:50%;
+ background:var(--glow);filter:blur(75px);top:20%;left:25%;
+}
+section{padding:95px 8%}
+.heading{text-align:center;margin-bottom:50px}
+.heading small{color:var(--accent);letter-spacing:5px;font-size:11px}
+.heading h2{
+ font-family:'Playfair Display';font-size:clamp(35px,5vw,55px);
+ margin-top:10px;text-shadow:2px 3px 0 var(--accent2);
+}
+.heading p{color:var(--muted);font-size:13px;margin-top:12px}
+.services{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.service{
+ background:var(--card);border:1px solid rgba(255,255,255,.09);
+ border-radius:20px;padding:32px 25px;text-align:center;
+ transition:.4s;
+}
+.service:hover{transform:translateY(-12px) rotateX(5deg);box-shadow:0 20px 45px var(--glow)}
+.service .emoji{font-size:38px}
+.service h3{font-family:'Playfair Display';font-size:22px;margin:17px 0 10px}
+.service p{color:var(--muted);font-size:12px;line-height:1.8}
+.gallery{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.gallery img{
+ width:100%;height:330px;object-fit:cover;border-radius:18px;
+ transition:transform .5s,filter .5s;
+ border:1px solid rgba(255,255,255,.15);
+}
+.gallery img:hover{transform:scale(1.045) rotateY(8deg);filter:brightness(1.15)}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;
+}
+.about img{width:100%;height:430px;object-fit:cover;border-radius:25px;box-shadow:15px 15px 0 var(--accent2)}
+.about h2{font-family:'Playfair Display';font-size:45px;margin-bottom:20px}
+.about p{color:var(--muted);font-size:13px;line-height:2}
+.contact{
+ text-align:center;background:var(--card);border-radius:30px;padding:60px 20px;
+ border:1px solid rgba(255,255,255,.1);
+}
+.contact h2{font-family:'Playfair Display';font-size:42px;margin-bottom:15px}
+.contact p{color:var(--muted);font-size:13px;line-height:2}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:11px}
+.floatbtn{
+ position:fixed;bottom:22px;right:20px;z-index:100;
+ background:#20c66b;color:white;text-decoration:none;
+ padding:14px 19px;border-radius:40px;font-size:13px;font-weight:700;
+ box-shadow:0 10px 30px #0006;
+}
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ nav ul{display:none;position:absolute;top:65px;left:0;width:100%;
+ background:var(--card);padding:25px;flex-direction:column;text-align:center}
+ nav ul.open{display:flex}
+ .menu{display:block}
+ .hero{grid-template-columns:1fr;padding-top:120px;gap:15px}
+ .visual{height:390px}
+ .services{grid-template-columns:1fr 1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img{height:230px}
+ .about{grid-template-columns:1fr}
+ .about img{height:320px}
+}
+@media(max-width:480px){
+ .services{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr;gap:10px}
+ .gallery img{height:190px}
+ .visual{height:330px}
+ .contact h2{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+<nav>
+ <div class="logo">THE MAKEOVER PLACE<span>BEAUTY • GLAMOUR • STYLE</span></div>
+ <ul id="navlinks">
+  <li><a href="#home">HOME</a></li>
+  <li><a href="#services">SERVICES</a></li>
+  <li><a href="#gallery">GALLERY</a></li>
+  <li><a href="#about">ABOUT</a></li>
+  <li><a href="#contact">CONTACT</a></li>
+ </ul>
+ <div class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</div>
+</nav>
+
+<header class="hero" id="home">
+ <div>
+  <div class="tag">THE ART OF BEAUTY & ELEGANCE</div>
+  <h1>Discover Your<br>Beautiful Self.</h1>
+  <p>Experience the magic of beauty and transformation. From stunning bridal makeovers to glamorous everyday looks, let your beauty shine with confidence.</p>
+  <a class="btn" href="https://wa.me/919582703062?text=Hello%20The%20Makeover%20Place,%20I%20want%20to%20book%20an%20appointment.">BOOK YOUR MAKEOVER ↗</a>
+ </div>
+ <div class="visual">
+  <div class="orb"></div>
+  <div class="photo p1"><img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=700" alt="Beauty portrait"></div>
+  <div class="photo p2"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500" alt="Beauty styling"></div>
+  <div class="photo p3"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Makeup portrait"></div>
+ </div>
+</header>
+
+<section id="services">
+ <div class="heading reveal">
+  <small>WHAT WE OFFER</small>
+  <h2>Our Beauty Services</h2>
+  <p>Beauty is an art. Let us create your perfect look.</p>
+ </div>
+ <div class="services">
+  <div class="service reveal"><div class="emoji">👰</div><h3>Bridal Makeup</h3><p>Elegant bridal looks for your most memorable day.</p></div>
+  <div class="service reveal"><div class="emoji">💄</div><h3>Party Makeup</h3><p>Glamorous makeup for parties and special occasions.</p></div>
+  <div class="service reveal"><div class="emoji">✨</div><h3>Skin Care</h3><p>Beauty treatments to help your skin glow.</p></div>
+  <div class="service reveal"><div class="emoji">💇‍♀️</div><h3>Hair Styling</h3><p>Stylish haircuts, styling and gorgeous transformations.</p></div>
+  <div class="service reveal"><div class="emoji">🌸</div><h3>Facial & Glow</h3><p>Refresh your look with our beauty treatments.</p></div>
+  <div class="service reveal"><div class="emoji">💅</div><h3>Beauty Makeover</h3><p>Complete makeover experiences for every occasion.</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="heading reveal">
+  <small>OUR PORTFOLIO</small>
+  <h2>Beauty In Every Frame</h2>
+  <p>A glimpse of beauty, glamour and creativity.</p>
+ </div>
+ <div class="gallery">
+  <img class="reveal" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600" alt="Beauty makeup">
+  <img class="reveal" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600" alt="Portrait">
+  <img class="reveal" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" alt="Fashion portrait">
+  <img class="reveal" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600" alt="Style">
+  <img class="reveal" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600" alt="Beauty portrait">
+  <img class="reveal" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600" alt="Glamour portrait">
+ </div>
+</section>
+
+<section id="about">
+ <div class="about">
+  <img class="reveal" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900" alt="Makeover beauty studio">
+  <div class="reveal">
+   <div class="tag">ABOUT OUR STUDIO</div>
+   <h2>Where Beauty Meets Art.</h2>
+   <p>Welcome to The Makeover Place, your beauty destination in Etah. We believe every person deserves to feel confident, beautiful and special. Our focus is on creating elegant looks that celebrate your individuality.</p>
+   <a class="btn" href="https://wa.me/919582703062">CONNECT WITH US ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="contact reveal">
+  <div class="tag">YOUR BEAUTY JOURNEY STARTS HERE</div>
+  <h2>Ready For Your Makeover?</h2>
+  <p>Visit us at Rewari Mohalla, Qidwai Nagar Choraha,<br>Etah, Uttar Pradesh – 207001</p>
+  <a class="btn" href="tel:09582703062">☎ CALL NOW</a>
+  <a class="btn" href="https://wa.me/919582703062">WHATSAPP BOOKING</a>
+  <br><br>
+  <a href="https://youtube.com/@themakeoverplace24" target="_blank" style="color:var(--accent)">▶ VISIT OUR YOUTUBE CHANNEL</a>
+  <br><br>
+  <a href="https://maps.app.goo.gl/xVuhrqse7iNdMMTm8" target="_blank" style="color:var(--accent)">📍 GET DIRECTIONS</a>
+ </div>
+</section>
+
+<footer>© 2026 THE MAKEOVER PLACE | ALL RIGHTS RESERVED</footer>
+<a class="floatbtn" href="https://wa.me/919582703062">☘ WhatsApp Booking</a>
+
+<script>
+// Automatic changing luxury themes
+const themes=[
+ {bg:"#100d19",card:"#21182b",accent:"#e6a6c7",accent2:"#c58af0",text:"#fff7fb",muted:"#c9b9c7"},
+ {bg:"#111b1a",card:"#1c302a",accent:"#b9d7a9",accent2:"#80c9b0",text:"#f5fff7",muted:"#b7c9bd"},
+ {bg:"#17101b",card:"#302039",accent:"#e7b5a2",accent2:"#c58af0",text:"#fff6f3",muted:"#d3c1d0"},
+ {bg:"#101522",card:"#202c43",accent:"#9dd8e7",accent2:"#a69af5",text:"#f3f8ff",muted:"#b8c7dd"},
+ {bg:"#1b1113",card:"#342124",accent:"#e8bd8a",accent2:"#c984a0",text:"#fff8ef",muted:"#d8c5ba"}
+];
+let themeIndex=0;
+setInterval(()=>{
+ themeIndex=(themeIndex+1)%themes.length;
+ const t=themes[themeIndex];
+ for(const key in t)document.documentElement.style.setProperty("--"+key,t[key]);
+},5000);
+
+// Scroll animations
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("show");
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
